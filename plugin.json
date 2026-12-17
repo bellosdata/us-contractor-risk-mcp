@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "name": "bellosdata-us-contractor-risk",
+  "version": "0.1.0",
+  "display_name": "BellosData US Contractor Safety, Environmental & Federal Risk",
+  "description": "Vet US construction, manufacturing, logistics, and federal subcontractors across EPA ECHO, USAspending.gov, SAM.gov Exclusions, and DOL OSHA with a deterministic 0-100 risk score.",
+  "author": {
+    "name": "BellosData",
+    "url": "https://bellosdata.co.uk"
+  },
+  "license": "MIT",
+  "mcp_servers": {
+    "us-contractor-risk": {
+      "transport": "http",
+      "url": "${BELLOSDATA_US_MCP_URL:-https://us-mcp.bellosdata.co.uk/mcp/}"
+    }
+  },
+  "skills": [
+    {
+      "name": "us-contractor-risk-check",
+      "path": "skills/us-contractor-risk-check/SKILL.md",
+      "tier": "free",
+      "summary": "Run a 1-prompt US subcontractor environmental, safety, and federal award background check."
+    },
+    {
+      "name": "us-federal-compliance-radar",
+      "path": "skills/us-federal-compliance-radar/SKILL.md",
+      "tier": "pro",
+      "summary": "Batch-vet up to 20 US contractors or scan EPA Significant Non-Compliance triggers by state/ZIP."
+    }
+  ]
+}

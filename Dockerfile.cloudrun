@@ -1,0 +1,28 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    ENFORCE_FREEMIUM_GATES=true \
+    STORAGE_BACKEND=firestore \
+    TELEMETRY_DB_PATH=/tmp/telemetry.db \
+    HOST=0.0.0.0 \
+    PORT=8080
+
+WORKDIR /app
+
+RUN useradd --create-home --shell /bin/bash appuser
+
+COPY requirements.cloudrun.txt ./
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir -r requirements.cloudrun.txt
+
+COPY pyproject.toml README.md plugin.json ./
+COPY skills ./skills
+COPY src ./src
+RUN pip install --no-cache-dir --no-deps .
+
+USER appuser
+
+EXPOSE 8080
+
+CMD ["python", "-m", "us_contractor_risk_mcp.main"]

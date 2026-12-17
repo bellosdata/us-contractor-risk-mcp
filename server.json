@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bellosdata/us-contractor-risk-mcp",
+  "title": "BellosData US Contractor Risk & Compliance MCP",
+  "description": "US contractor risk MCP uniting EPA ECHO, USAspending, SAM.gov & OSHA (0-100).",
+  "repository": {
+    "url": "https://github.com/bellosdata/us-contractor-risk-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "websiteUrl": "https://bellosdata.co.uk/products/us-contractor-risk/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://us-mcp.bellosdata.co.uk/mcp/"
+    }
+  ]
+}
